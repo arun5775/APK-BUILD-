@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary colors matching AppColors -->
+    <color name="colorPrimary">#009688</color>
+    <color name="colorPrimaryVariant">#00796B</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+
+    <color name="colorSecondary">#009688</color>
+    <color name="colorSecondaryVariant">#00796B</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+
+    <color name="colorBackground">#FFFFFF</color>
+    <color name="colorBackgroundDark">#1E1E1E</color>
+
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSurfaceDark">#1E1E1E</color>
+
+    <color name="colorOnSurface">#000000</color>
+    <color name="colorOnSurfaceDark">#FFFFFF</color>
+
+    <color name="colorError">#FF0000</color>
+    <color name="colorOnError">#FFFFFF</color>
+
+    <!-- Control colors from abc_tint_default.xml -->
+    <color name="controlNormal">#757575</color>
+    <color name="controlActivated">#009688</color>
+    <color name="controlHighlight">#B2DFDB</color>
+    <color name="switchThumbNormal">#F5F5F5</color>
+
+    <!-- Tooltip colors -->
+    <color name="tooltipForeground">#FFFFFF</color>
+    <color name="tooltipBackground">#323232</color>
+
+    <!-- Search view colors -->
+    <color name="searchHintColor">#9E9E9E</color>
+
+    <!-- Divider colors -->
+    <color name="dividerLight">#E0E0E0</color>
+    <color name="dividerDark">#424242</color>
+</resources>
