@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
@@ -140,7 +142,14 @@ class _CustomTooltipState extends State<CustomTooltip>
     return Container(
       padding: widget.padding,
       decoration: BoxDecoration(
-        color: widget.backgroundColor ?? theme.tooltipTheme.decoration?.color ?? AppTheme.lightTheme.tooltipTheme.decoration?.color ?? const Color(0xFF323232),
+        color: widget.backgroundColor ??
+            (theme.tooltipTheme.decoration is BoxDecoration
+                ? (theme.tooltipTheme.decoration as BoxDecoration).color
+                : null) ??
+            (AppTheme.lightTheme.tooltipTheme.decoration is BoxDecoration
+                ? (AppTheme.lightTheme.tooltipTheme.decoration as BoxDecoration).color
+                : null) ??
+            const Color(0xFF323232),
         borderRadius: widget.borderRadius ?? BorderRadius.circular(4),
       ),
       child: Text(

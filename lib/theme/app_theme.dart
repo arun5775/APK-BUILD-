@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_text_styles.dart';
 
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
@@ -16,12 +17,6 @@ class AppTheme {
       onError: Colors.white,
     ),
     scaffoldBackgroundColor: AppColors.surfaceWhite,
-    // Custom search view theme
-    searchViewTheme: SearchViewThemeData(
-      backgroundColor: Colors.transparent,
-      hintStyle: AppTextStyles.searchHint,
-      textStyle: AppTextStyles.searchTitle,
-    ),
     // Checkbox theme matching Material animations
     checkboxTheme: CheckboxThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
@@ -31,7 +26,7 @@ class AppTheme {
         if (states.contains(WidgetState.disabled)) return Colors.grey[400];
         return Colors.transparent;
       }),
-      side: WidgetStateProperty.resolveWith((states) {
+      side: WidgetStateProperty.resolveWith<BorderSide>((states) {
         if (states.contains(WidgetState.selected)) return BorderSide.none;
         return BorderSide(color: AppColors.controlNormal, width: 2);
       }),
@@ -143,7 +138,7 @@ class AppTheme {
       color: Colors.grey[700],
     ),
     checkboxTheme: lightTheme.checkboxTheme.copyWith(
-      side: WidgetStateProperty.resolveWith((states) {
+      side: WidgetStateProperty.resolveWith<BorderSide>((states) {
         if (states.contains(WidgetState.selected)) return BorderSide.none;
         return BorderSide(color: Colors.grey[400] ?? Colors.grey, width: 2);
       }),

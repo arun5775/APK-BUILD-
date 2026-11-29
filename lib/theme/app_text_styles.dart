@@ -20,8 +20,6 @@ class AppTextStyles {
   static const TextStyle searchTitle = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w500,
-    maxLines: 3,
-    overflow: TextOverflow.ellipsis,
   );
 
   static const TextStyle searchHint = TextStyle(
