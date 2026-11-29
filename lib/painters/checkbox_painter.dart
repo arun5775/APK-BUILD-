@@ -73,15 +73,12 @@ class CheckboxPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = color;
 
-    // Checkmark path from 80.xml (check_path_merged)
-    // M 7.0,-9.0 c 0.0,0.0 -14.0,0.0 -14.0,0.0 c -1.1044921875,0.0 -2.0,0.8955078125 -2.0,2.0 c 0.0,0.0 0.0,14.0 0.0,14.0 c 0.0,1.1044921875 0.8955078125,2.0 2.0,2.0 c 0.0,0.0 14.0,0.0 14.0,0.0 c 1.1044921875,0.0 2.0,-0.8955078125 2.0,-2.0 c 0.0,0.0 0.0,-14.0 0.0,-14.0 c 0.0,-1.1044921875 -0.8955078125,-2.0 -2.0,-2.0 c 0.0,0.0 0.0,0.0 0.0,0.0 Z M -2.0,5.00001525879 c 0.0,0.0 -5.0,-5.00001525879 -5.0,-5.00001525879 c 0.0,0.0 1.41409301758,-1.41409301758 1.41409301758,-1.41409301758 c 0.0,0.0 3.58590698242,3.58601379395 3.58590698242,3.58601379395 c 0.0,0.0 7.58590698242,-7.58601379395 7.58590698242,-7.58601379395 c 0.0,0.0 1.41409301758,1.41409301758 1.41409301758,1.41409301758 c 0.0,0.0 -9.0,9.00001525879 -9.0,9.00001525879 Z
-
     // Simplified checkmark path: starts at (-5, 0), goes to (-1, 4), then to (6, -5)
     final path = Path();
 
     if (progress > 0) {
-      // First segment: (-5, 0) to (-1, 4)
-      final segment1Progress = (progress * 3).clamp(0.0, 1.0);
+      // First segment: (-5, 0) to (-1, 4) - 40% of animation
+      final segment1Progress = (progress / 0.4).clamp(0.0, 1.0);
       if (segment1Progress > 0) {
         path.moveTo(-5, 0);
         path.lineTo(
@@ -90,8 +87,8 @@ class CheckboxPainter extends CustomPainter {
         );
       }
 
-      // Second segment: (-1, 4) to (6, -5)
-      final segment2Progress = ((progress - 0.33) * 3).clamp(0.0, 1.0);
+      // Second segment: (-1, 4) to (6, -5) - remaining 60% of animation
+      final segment2Progress = ((progress - 0.4) / 0.6).clamp(0.0, 1.0);
       if (segment2Progress > 0) {
         path.moveTo(-1, 4);
         path.lineTo(
@@ -117,11 +114,15 @@ class CheckboxPainter extends CustomPainter {
 
 class RadioPainter extends CustomPainter {
   final double progress;
+  final double ringProgress;
+  final double dotProgress;
   final Color activeColor;
   final Color inactiveColor;
 
   RadioPainter({
     required this.progress,
+    required this.ringProgress,
+    required this.dotProgress,
     required this.activeColor,
     required this.inactiveColor,
   });
@@ -151,12 +152,12 @@ class RadioPainter extends CustomPainter {
     }
 
     if (progress > 0) {
-      // Active state - ring with active color
+      // Active state - ring with active color (use ringProgress for staggered animation)
       ringPaint.color = activeColor;
       canvas.drawCircle(Offset.zero, 9, ringPaint);
 
-      // Animated dot
-      final dotRadius = 5.0 * progress;
+      // Animated dot (use dotProgress for staggered animation)
+      final dotRadius = 5.0 * dotProgress;
       dotPaint.color = activeColor;
       canvas.drawCircle(Offset.zero, dotRadius, dotPaint);
     }
@@ -167,6 +168,8 @@ class RadioPainter extends CustomPainter {
   @override
   bool shouldRepaint(RadioPainter oldDelegate) {
     return progress != oldDelegate.progress ||
+        ringProgress != oldDelegate.ringProgress ||
+        dotProgress != oldDelegate.dotProgress ||
         activeColor != oldDelegate.activeColor ||
         inactiveColor != oldDelegate.inactiveColor;
   }

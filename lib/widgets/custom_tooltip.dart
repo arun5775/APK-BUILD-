@@ -61,10 +61,10 @@ class _CustomTooltipState extends State<CustomTooltip>
 
   @override
   void dispose() {
-    _controller.dispose();
     _showTimer?.cancel();
     _hideTimer?.cancel();
     _removeOverlay();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -73,7 +73,7 @@ class _CustomTooltipState extends State<CustomTooltip>
     _showTimer?.cancel();
 
     _showTimer = Timer(widget.showDelay, () {
-      if (!_isVisible && mounted) {
+      if (!_isVisible && mounted && context.mounted) {
         _createOverlay();
         _controller.forward();
         _isVisible = true;
@@ -86,10 +86,12 @@ class _CustomTooltipState extends State<CustomTooltip>
     _hideTimer?.cancel();
 
     _hideTimer = Timer(widget.hideDelay, () {
-      if (_isVisible && mounted) {
+      if (_isVisible && mounted && context.mounted) {
         _controller.reverse().then((_) {
-          _removeOverlay();
-          _isVisible = false;
+          if (mounted && context.mounted) {
+            _removeOverlay();
+            _isVisible = false;
+          }
         });
       }
     });

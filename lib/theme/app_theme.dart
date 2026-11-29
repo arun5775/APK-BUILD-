@@ -145,7 +145,7 @@ class AppTheme {
     checkboxTheme: lightTheme.checkboxTheme.copyWith(
       side: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) return BorderSide.none;
-        return BorderSide(color: Colors.grey[400]!, width: 2);
+        return BorderSide(color: Colors.grey[400] ?? Colors.grey, width: 2);
       }),
     ),
   );

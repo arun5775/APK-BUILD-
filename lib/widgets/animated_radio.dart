@@ -78,8 +78,9 @@ class _AnimatedRadioState extends State<AnimatedRadio>
       onTap: widget.onChanged == null
           ? null
           : () {
-              widget.onChanged?.call(!widget.value);
-              widget.value ? _controller.reverse() : _controller.forward();
+              final newValue = !widget.value;
+              widget.onChanged?.call(newValue);
+              newValue ? _controller.forward() : _controller.reverse();
             },
       child: AnimatedBuilder(
         animation: _controller,
@@ -162,6 +163,7 @@ class RadioGroup<T> extends StatelessWidget {
           onChanged: onChanged,
           activeColor: activeColor,
           contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.trailing,
         );
       }).toList(),
     );

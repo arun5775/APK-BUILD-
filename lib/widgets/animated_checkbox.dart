@@ -80,7 +80,6 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
           ? null
           : () {
               widget.onChanged?.call(!widget.value);
-              widget.value ? _controller.reverse() : _controller.forward();
             },
       child: AnimatedBuilder(
         animation: _controller,

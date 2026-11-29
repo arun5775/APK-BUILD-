@@ -111,7 +111,6 @@ class _CustomSearchViewState extends State<CustomSearchView> {
               textInputAction: widget.textInputAction,
               keyboardType: widget.keyboardType,
               onSubmitted: (_) => widget.onSubmit?.call(),
-              onChanged: (_) => _onTextChanged(),
             ),
           ),
           // Clear button
@@ -135,7 +134,9 @@ class _CustomSearchViewState extends State<CustomSearchView> {
               size: 24,
             ),
             onPressed: () {
-              // TODO: Implement voice search
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Voice search not available')),
+              );
             },
             padding: const EdgeInsets.only(left: 8, right: 12),
             constraints: const BoxConstraints(minWidth: 40, minHeight: 48),
@@ -218,10 +219,7 @@ class CustomSearchDelegate extends SearchDelegate<String> {
           ListTile(
             leading: const Icon(Icons.search),
             title: Text('Search for "$query"'),
-            onTap: () {
-              query = query;
-              showResults(context);
-            },
+            onTap: () => showResults(context),
           ),
         ],
       );

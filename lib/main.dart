@@ -9,8 +9,17 @@ import 'widgets/custom_tooltip.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  WakelockPlus.enable();
+  _enableWakelock();
   runApp(const MyApp());
+}
+
+Future<void> _enableWakelock() async {
+  try {
+    await WakelockPlus.enable();
+  } catch (e) {
+    // Wakelock not supported on this platform, continue without it
+    debugPrint('Wakelock not available: $e');
+  }
 }
 
 class MyApp extends StatelessWidget {
