@@ -26,10 +26,7 @@ class AppTheme {
         if (states.contains(WidgetState.disabled)) return Colors.grey[400];
         return Colors.transparent;
       }),
-      side: WidgetStateProperty.resolveWith<BorderSide>((states) {
-        if (states.contains(WidgetState.selected)) return BorderSide.none;
-        return BorderSide(color: AppColors.controlNormal, width: 2);
-      }),
+      side: BorderSide(color: AppColors.controlNormal, width: 2),
     ),
     // Radio theme
     radioTheme: RadioThemeData(
@@ -138,10 +135,7 @@ class AppTheme {
       color: Colors.grey[700],
     ),
     checkboxTheme: lightTheme.checkboxTheme.copyWith(
-      side: WidgetStateProperty.resolveWith<BorderSide>((states) {
-        if (states.contains(WidgetState.selected)) return BorderSide.none;
-        return BorderSide(color: Colors.grey[400] ?? Colors.grey, width: 2);
-      }),
+      side: BorderSide(color: Colors.grey[400] ?? Colors.grey, width: 2),
     ),
   );
 }
